@@ -170,6 +170,10 @@ A `components/ui/` mappa shadcn/ui fájljait **nem szabad módosítani**. Ha egy
 // HELYES: components/danger-button.tsx, ami Button-t wrapel
 ```
 
+**TypeScript és shadcn:** A shadcn-generált fájlok `src/components/ui/tsconfig.json`-on keresztül kapnak lazább TypeScript beállítást (`exactOptionalPropertyTypes: false`), mert a shadcn CLI által generált kód nem mindig kompatibilis a legszigorúbb TypeScript flagekkel. Ez kizárólag a `components/ui/` mappára vonatkozik — az alkalmazáskód (actions, components, lib) teljes strict mode alatt marad.
+
+**Alkalmazáskód shadcn komponensekkel:** Ha alkalmazáskódból shadcn komponenst használsz, a publikus API-ján keresztül hívd. Ne adj át `undefined`-ot olyan propnak, amelynek típusa nem tartalmaz `| undefined`-et — ezzel biztosítod, hogy az alkalmazáskód `exactOptionalPropertyTypes: true` mellett is hiba nélkül forduljon.
+
 ---
 
 ## Server Actions struktúrája
