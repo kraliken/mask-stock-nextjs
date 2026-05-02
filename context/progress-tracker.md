@@ -8,9 +8,21 @@ Update this file after every meaningful implementation change.
 
 ## Current Goal
 
-- [következő unit elkezdésekor frissítendő]
+- Unit 3 implementáció.
 
 ## Completed
+
+- **Unit 2 — Supabase integráció** ✓
+  - `@supabase/supabase-js`, `@supabase/ssr`, `supabase` (dev) telepítve
+  - `supabase/migrations/0001_schema.sql`: 4 tábla (organizations, profiles, quotas, orders) CHECK + UNIQUE constraintekkel
+  - `supabase/migrations/0002_rls.sql`: RLS engedélyezés, `get_my_organization_id()` + `get_my_role()` SECURITY DEFINER helper függvények, 4 SELECT policy
+  - `supabase/migrations/0003_functions.sql`: `place_order()` atomi RPC (SELECT FOR UPDATE, quota check, order insert), `reset_monthly_quotas()` idempotens procedure
+  - `supabase/migrations/0004_cron.sql`: pg_cron job regisztrálása (`0 0 1 * *`)
+  - `src/lib/supabase/browser.ts`: `createBrowserClient()` (anon key)
+  - `src/lib/supabase/server.ts`: `createServerClient()` async (session cookie)
+  - `src/lib/supabase/admin.ts`: `createAdminClient()` (service_role, autoRefreshToken: false)
+  - `src/types/database.types.ts`: Supabase CLI által generált (`npx supabase gen types`)
+  - `npx tsc --noEmit`: csak az ismert shadcn TS2375 hiba, semmi új
 
 - **Unit 1 — Projekt scaffold + design system** ✓
   - `tsconfig.json`: `noUncheckedIndexedAccess: true` + `exactOptionalPropertyTypes: true` hozzáadva
@@ -27,7 +39,7 @@ Update this file after every meaningful implementation change.
 
 ## Next Up
 
-- Unit 2: Supabase integráció
+- Unit 3: Következő unit
 
 ## Open Questions
 
